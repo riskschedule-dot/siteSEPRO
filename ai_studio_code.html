@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Segurança de Processo | Gestão, Riscos e Prevenção</title>
+  <style>
+    :root {
+      --primary: #0f2942;
+      --primary-light: #1b4369;
+      --accent: #e67e22;
+      --accent-hover: #d35400;
+      --bg: #f4f7fa;
+      --surface: #ffffff;
+      --text: #2c3e50;
+      --text-muted: #5d6d7e;
+      --border: #dce4ec;
+      --radius: 10px;
+      --shadow: 0 4px 16px rgba(15, 41, 66, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header / Navbar */
+    header {
+      background-color: var(--primary);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      padding: 0.4rem 0.7rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 5rem 1.5rem;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(230, 126, 34, 0.2);
+      border: 1px solid var(--accent);
+      color: #f8c471;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #d6e4f0;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #fff;
+      padding: 0.85rem 1.8rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background-color 0.2s, transform 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Sections */
+    main {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+    }
+
+    section {
+      margin-bottom: 4.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.9rem;
+      color: var(--primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    /* Comparison Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 0.8rem;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card ul {
+      padding-left: 1.2rem;
+      margin-top: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .card li {
+      margin-bottom: 0.45rem;
+    }
+
+    .highlight-border {
+      border-top: 4px solid var(--accent);
+    }
+
+    .primary-border {
+      border-top: 4px solid var(--primary);
+    }
+
+    /* Pillars Grid */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .pillar-number {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    /* Interactive Methodologies Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Swiss Cheese / Barriers */
+    .barriers-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .barrier-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .barrier-item {
+      background: var(--bg);
+      border-left: 4px solid var(--accent);
+      padding: 1rem;
+      border-radius: 6px;
+    }
+
+    .barrier-item strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+
+    /* Checklist Interativo */
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .checklist-item:last-child {
+      border-bottom: none;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      margin-top: 0.25rem;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .progress-bar-wrap {
+      background: var(--border);
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      margin: 1rem 0 0.5rem;
+    }
+
+    .progress-bar-fill {
+      background: var(--accent);
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .progress-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: #fff;
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav ul {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--primary);
+        padding: 1rem 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      nav ul.open {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="logo">🛡️ Segurança<span>DeProcesso</span></div>
+      <button class="menu-toggle" aria-label="Abrir menu" onclick="toggleMenu()">☰</button>
+      <nav>
+        <ul id="nav-links">
+          <li><a href="#conceito">Conceito</a></li>
+          <li><a href="#pilares">Pilares</a></li>
+          <li><a href="#metodologias">Metodologias</a></li>
+          <li><a href="#barreiras">Barreiras</a></li>
+          <li><a href="#checklist">Autoavaliação</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="badge">Gestão de Segurança de Processo (PSM / GSP)</div>
+      <h1>Prevenindo Incidentes Catastróficos na Indústria</h1>
+      <p>
+        A Segurança de Processo integra engenharia, gestão e cultura organizacional para manter
+        substâncias perigosas e energia sob controle rigoroso — protegendo vidas, o meio ambiente e os ativos.
+      </p>
+      <a href="#conceito" class="btn">Explorar Fundamentos</a>
+    </div>
+  </section>
+
+  <main>
+    <!-- Seção 1: Conceito e Diferença -->
+    <section id="conceito">
+      <div class="section-header">
+        <h2>Segurança de Processo vs. Segurança Ocupacional</h2>
+        <p>Embora complementares, ambas possuem focos, métricas e consequências distintas.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card highlight-border">
+          <h3>⚙️ Segurança de Processo</h3>
+          <p>
+            Focada na prevenção de liberações não planejadas de materiais perigosos ou energia
+            (incêndios, explosões, vazamentos tóxicos) em processos industriais.
+          </p>
+          <ul>
+            <li><strong>Frequência vs. Severidade:</strong> Baixa probabilidade, consequências catastróficas.</li>
+            <li><strong>Exemplos:</strong> Integridade mecânica de vasos de pressão, HAZOP, sistemas instrumentados de segurança (SIS).</li>
+            <li><strong>Indicadores:</strong> Perda de Contenção Primária (LOPC), falhas em barreiras críticas.</li>
+          </ul>
+        </div>
+        <div class="card primary-border">
+          <h3>🦺 Segurança Ocupacional</h3>
+          <p>
+            Focada na proteção direta do trabalhador contra lesões e doenças relacionadas às atividades diárias e ao ambiente de trabalho.
+          </p>
+          <ul>
+            <li><strong>Frequência vs. Severidade:</strong> Maior frequência, consequências geralmente individuais.</li>
+            <li><strong>Exemplos:</strong> Uso de EPIs, prevenção de quedas, ergonomia, proteção de máquinas.</li>
+            <li><strong>Indicadores:</strong> Taxa de frequência de acidentes com ou sem afastamento (TFCA / TFSA).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 2: Pilares do CCPS -->
+    <section id="pilares">
+      <div class="section-header">
+        <h2>Os 4 Pilares da Segurança de Processo</h2>
+        <p>Baseados na abordagem de Segurança de Processo Baseada em Riscos (RBPS) do CCPS.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <div class="pillar-number">1</div>
+          <h3>Comprometimento</h3>
+          <p>Construir e sustentar uma cultura sólida de segurança, garantindo conformidade com normas e engajamento da liderança e das equipes.</p>
+        </div>
+        <div class="card">
+          <div class="pillar-number">2</div>
+          <h3>Perigos e Riscos</h3>
+          <p>Manter informações técnicas atualizadas do processo (PSI) e realizar análises estruturadas para identificar cenários de risco.</p>
+        </div>
+        <div class="card">
+          <div class="pillar-number">3</div>
+          <h3>Gestão de Riscos</h3>
+          <p>Operar dentro de limites seguros por meio de procedimentos, capacitação, integridade mecânica, gestão de mudanças (MOC) e resposta a emergências.</p>
+        </div>
+        <div class="card">
+          <div class="pillar-number">4</div>
+          <h3>Aprendizado Contínuo</h3>
+          <p>Investigar incidentes e quase-acidentes, monitorar indicadores de desempenho (KPIs) e realizar auditorias periódicas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 3: Metodologias Interativas -->
+    <section id="metodologias">
+      <div class="section-header">
+        <h2>Principais Ferramentas e Metodologias</h2>
+        <p>Selecione uma metodologia abaixo para ver como ela atua na mitigação de riscos.</p>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="openTab(event, 'hazop')">HAZOP</button>
+        <button class="tab-btn" onclick="openTab(event, 'lopa')">LOPA</button>
+        <button class="tab-btn" onclick="openTab(event, 'bowtie')">Bow-Tie</button>
+        <button class="tab-btn" onclick="openTab(event, 'moc')">MOC (Gestão de Mudanças)</button>
+        <button class="tab-btn" onclick="openTab(event, 'pssr')">PSSR</button>
+      </div>
+
+      <div id="hazop" class="tab-panel active">
+        <h3>HAZOP — Estudo de Perigos e Operabilidade</h3>
+        <p>
+          Técnica qualitativa estruturada realizada por equipe multidisciplinar que utiliza <strong>palavras-guia</strong>
+          (como <em>Mais, Menos, Nenhum, Reverso</em>) aplicadas a parâmetros de processo (vazão, pressão, temperatura, nível)
+          para identificar desvios, suas causas, consequências e salvaguardas existentes.
+        </p>
+      </div>
+
+      <div id="lopa" class="tab-panel">
+        <h3>LOPA — Análise de Camadas de Proteção</h3>
+        <p>
+          Método semiquantitativo usado para avaliar se existem <strong>Camadas de Proteção Independentes (IPLs)</strong>
+          suficientes contra um cenário de acidente. É amplamente empregado para definir o Nível de Integridade de Segurança (SIL)
+          de Sistemas Instrumentados de Segurança (SIS).
+        </p>
+      </div>
+
+      <div id="bowtie" class="tab-panel">
+        <h3>Metodologia Bow-Tie (Gravata Borboleta)</h3>
+        <p>
+          Diagrama visual que conecta <strong>ameaças</strong> (lado esquerdo) ao <strong>evento topo</strong> (perda de controle no centro)
+          e às suas <strong>consequências</strong> (lado direito), evidenciando barreiras preventivas, barreiras mitigadoras e fatores de degradação.
+        </p>
+      </div>
+
+      <div id="moc" class="tab-panel">
+        <h3>MOC — Gestão de Mudanças (Management of Change)</h3>
+        <p>
+          Processo formal para avaliar, aprovar e documentar alterações em equipamentos, tecnologia, substâncias, procedimentos ou estrutura
+          organizacional antes de sua implementação, evitando que mudanças introduzam novos riscos não avaliados.
+        </p>
+      </div>
+
+      <div id="pssr" class="tab-panel">
+        <h3>PSSR — Revisão de Segurança Pré-Partida</h3>
+        <p>
+          Verificação sistemática realizada antes da partida de instalações novas ou modificadas, assegurando que construções,
+          treinamentos, procedimentos operacionais, planos de emergência e recomendações de análise de risco estejam concluídos.
+        </p>
+      </div>
+    </section>
+
+    <!-- Seção 4: Barreiras de Proteção -->
+    <section id="barreiras">
+      <div class="barriers-box">
+        <h2>Modelo de Defesa em Profundidade (Barreiras)</h2>
+        <p>
+          Nenhum sistema depende de uma única proteção. No conceito do "Queijo Suíço" de James Reason, múltiplas barreiras
+          independentes evitam que uma falha inicial evolua para um acidente grave.
+        </p>
+        <div class="barrier-steps">
+          <div class="barrier-item">
+            <strong>1. Projeto Inerentemente Seguro</strong>
+            Substituir ou reduzir inventários de substâncias perigosas e operar em condições mais brandas.
+          </div>
+          <div class="barrier-item">
+            <strong>2. Controle Básico de Processo</strong>
+            Malhas de controle (BPCS), alarmes operacionais e procedimentos padronizados.
+          </div>
+          <div class="barrier-item">
+            <strong>3. Camadas de Prevenção Críticas</strong>
+            Intertravamentos de segurança (SIS/ESD) e dispositivos de alívio mecânico (PSVs, discos de ruptura).
+          </div>
+          <div class="barrier-item">
+            <strong>4. Mitigação e Emergência</strong>
+            Diques de contenção, sistemas de combate a incêndio, detecção de gás e plano de resposta a emergências.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 5: Checklist Rápido -->
+    <section id="checklist">
+      <div class="section-header">
+        <h2>Checklist Rápido de Prontidão em Segurança de Processo</h2>
+        <p>Marque os itens aplicados na sua unidade ou projeto para visualizar o nível de aderência.</p>
+      </div>
+
+      <div class="card">
+        <div class="checklist-item">
+          <input type="checkbox" class="check-item" onchange="updateProgress()" id="c1">
+          <label for="c1">As informações de segurança de processo (P&IDs, FISPQs/FDS, limites operacionais) estão atualizadas.</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" class="check-item" onchange="updateProgress()" id="c2">
+          <label for="c2">As análises de risco (APR, HAZOP, LOPA) são revisadas periodicamente e suas recomendações têm plano de ação.</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" class="check-item" onchange="updateProgress()" id="c3">
+          <label for="c3">Existe um processo formal de Gestão de Mudanças (MOC) seguido por todas as áreas.</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" class="check-item" onchange="updateProgress()" id="c4">
+          <label for="c4">Equipamentos críticos (vasos, tubulações, PSVs, malhas SIS) possuem plano de inspeção e teste em dia.</label>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" class="check-item" onchange="updateProgress()" id="c5">
+          <label for="c5">Operadores e mantenedores recebem treinamento contínuo e simulados de emergência são realizados.</label>
+        </div>
+
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-text" id="progress-text">0 de 5 itens concluídos (0%)</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Segurança de Processo</strong> — Conteúdo educacional sobre prevenção de perdas e gestão de riscos industriais.</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const navLinks = document.getElementById("nav-links");
+      navLinks.classList.toggle("open");
+    }
+
+    function openTab(evt, tabId) {
+      const panels = document.querySelectorAll(".tab-panel");
+      const buttons = document.querySelectorAll(".tab-btn");
+
+      panels.forEach(panel => panel.classList.remove("active"));
+      buttons.forEach(btn => btn.classList.remove("active"));
+
+      document.getElementById(tabId).classList.add("active");
+      evt.currentTarget.classList.add("active");
+    }
+
+    function updateProgress() {
+      const checkboxes = document.querySelectorAll(".check-item");
+      const checked = document.querySelectorAll(".check-item:checked").length;
+      const total = checkboxes.length;
+      const percent = Math.round((checked / total) * 100);
+
+      document.getElementById("progress-fill").style.width = percent + "%";
+      document.getElementById("progress-text").textContent =
+        `${checked} de ${total} itens concluídos (${percent}%)`;
+    }
+  </script>
+</body>
+</html>
